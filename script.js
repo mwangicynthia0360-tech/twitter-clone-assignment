@@ -30,6 +30,21 @@ const state = {
   history: [],             // chat history sent to the AI each time
 };
 
+
+// Your own names. The number is the user's id from the API.
+const CUSTOM_USERS = {
+  1: { name: "Cynthia Mwangi", username: "Cynergy" },   // the logged-in "me" / Profile page
+  2: { name: "Cee Poetry",     username: "CeePoetry" },  // Who to follow
+  3: { name: "Fifi Pscyhe",    username: "FifiPscyhe" }, // Who to follow
+  4: { name: "Taffie Sings",   username: "TaffieSings" } // Who to follow
+};
+
+// Your own post text. The number is the post's id (1 to 100).
+const CUSTOM_POSTS = {
+  1: { title: "My first post", body: "Writing my thoughts here." },
+  2: { title: "Poetry", body: "Words are my favourite thing." }
+};
+
 const $ = (id) => document.getElementById(id);
 
 // Escape text so API data can never inject HTML.
@@ -52,8 +67,10 @@ async function init() {
     const [users, posts, comments] = await Promise.all([
       getJSON("/users"), getJSON("/posts"), getJSON("/comments"),
     ]);
-    state.users = users;
-    state.posts = posts;
+   
+    state.users = users.map((u) => ({ ...u, ...(CUSTOM_USERS[u.id] || {}) }));
+    state.posts = posts.map((p) => ({ ...p, ...(CUSTOM_POSTS[p.id] || {}) }));
+
     // Group comments by postId so each post can look up its own list.
     state.comments = comments.reduce((acc, c) => {
       (acc[c.postId] = acc[c.postId] || []).push(c);

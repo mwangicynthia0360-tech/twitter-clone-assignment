@@ -221,7 +221,7 @@ main {
     border: 3px solid #ffffff;
     border-radius: 50%;
     background: color orange;
-    color: #ffffff;
+    color: #da3908;
     box-shadow: 0 8px 24px rgba(11, 31, 58, 0.25);
     font-weight: 900;
     z-index: 20;
@@ -240,7 +240,7 @@ main {
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: #ffffff;
+    background: #f1e1e1;
     box-shadow: 0 14px 40px rgba(11, 31, 58, 0.24);
     z-index: 30;
 }

@@ -11,8 +11,8 @@
 <div class="container">
     <div class="nav">
         <div class="brand"><h1>Cynergy- Write your Thoughts.</h1></div>
-        <button class="nav-btn" data-action="nav">Home</button>
-        <button class="nav-btn" data-action="nav">Profile</button>
+        <button class="nav-btn" data-action="nav" data-view="home">Home</button>
+<button class="nav-btn" data-action="nav" data-view="profile">Profile</button>
         <button class="nav-btn" data-action="open-chat">Ask AI</button>
     </div>
 </div>
@@ -21,7 +21,7 @@
         <h1 class="page-view">Home</h1>
     
     <div class="compose">
-        <div class="compose-avatar"></div>
+        <div class="compose-avatar" id="compose-avatar"></div>
         <div class="compose-main">
             <textarea name="tweet" id="tweet-input" placeholder="What are your thoughts?"></textarea>
             <div class="compose-footer">
@@ -39,12 +39,9 @@
     <aside class="side">
   <h2>Who to follow</h2>
   <div id="suggestions">
-    <div class="suggest">... Cee Poetry @CeePoetry ...</div>
-    <div class="suggest">... Fifi Pscyhe @FifiPscyhe ...</div>
-    <div class="suggest">... Taffie Sings @TaffieSings ...</div>
   </div>
 </aside>
-  </div>
+ 
     <button id="chat" data-action="open-chat">AI</button>
       <section id="chat-panel" hidden placeholder="AI chat">
     <header>
